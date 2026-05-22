@@ -2506,6 +2506,9 @@ a:hover {
   min-width: 100%;
   flex: 0 0 100%;
 }
+[data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] {
+  --mk-fontpack-scene-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 108' xmlns='http://www.w3.org/2000/svg'%3E%0A%3Cpath fill='%239AC46A' d='M8 92h164L120 30 88 72 58 46z'/%3E%0A%3Cpath fill='%235F9E58' d='M8 92h92L58 46z'/%3E%0A%3Cpath fill='%23427C4A' d='M86 92h86l-52-62z'/%3E%0A%3Cpath fill='%23D6E8A8' d='M110 42l10-12 10 12z'/%3E%0A%3Cpath fill='%2389D5E8' d='M101 43c-8 16-9 31-7 49h22c-2-18-1-33 9-49-8 3-16 3-24 0z'/%3E%0A%3Cpath fill='%23C8F2F5' d='M106 45c-3 15-3 30-1 47h7c-3-17-1-32 6-47-4 1-8 1-12 0z'/%3E%0A%3Cpath fill='%2363B4D1' d='M66 92c18-8 42-8 66 0z'/%3E%0A%3Ccircle fill='%23F1C66B' cx='42' cy='30' r='13'/%3E%0A%3C/svg%3E");
+}
 [data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] .setting-item-description {
   font-family: var(--mkk-font-stack-theme);
   font-weight: var(--res-font-theme-weight, 400);
@@ -2525,6 +2528,36 @@ a:hover {
   font-family: var(--mkk-font-stack-em, var(--mkk-font-stack-theme));
   font-weight: var(--res-font-em-weight, 400);
   font-style: normal;
+}
+
+[data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] {
+  position: relative;
+  overflow: hidden;
+  min-height: 92px;
+  padding-inline-end: max(12px, min(30%, 118px));
+}
+[data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] .setting-item-info {
+  position: relative;
+  z-index: 1;
+}
+[data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick]::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  width: clamp(76px, 24%, 128px);
+  aspect-ratio: 5/3;
+  pointer-events: none;
+  opacity: 0.58;
+  background: var(--mk-fontpack-scene-art) center/contain no-repeat;
+}
+
+body.style-huaguo-mount [data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] {
+  --mk-fontpack-scene-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 108' xmlns='http://www.w3.org/2000/svg'%3E%0A%3Cpath fill='%239AC46A' d='M8 92h164L120 30 88 72 58 46z'/%3E%0A%3Cpath fill='%235F9E58' d='M8 92h92L58 46z'/%3E%0A%3Cpath fill='%23427C4A' d='M86 92h86l-52-62z'/%3E%0A%3Cpath fill='%23D6E8A8' d='M110 42l10-12 10 12z'/%3E%0A%3Cpath fill='%2389D5E8' d='M101 43c-8 16-9 31-7 49h22c-2-18-1-33 9-49-8 3-16 3-24 0z'/%3E%0A%3Cpath fill='%23C8F2F5' d='M106 45c-3 15-3 30-1 47h7c-3-17-1-32 6-47-4 1-8 1-12 0z'/%3E%0A%3Cpath fill='%2363B4D1' d='M66 92c18-8 42-8 66 0z'/%3E%0A%3Ccircle fill='%23F1C66B' cx='42' cy='30' r='13'/%3E%0A%3C/svg%3E");
+}
+
+body.style-great-hall [data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-fontpack-quick] {
+  --mk-fontpack-scene-art: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 120' xmlns='http://www.w3.org/2000/svg'%3E%0A%3Cpath fill='%23E7D8BD' d='M34 88h132v8H34z'/%3E%0A%3Cpath fill='%23D0BFA2' d='M24 96h152v8H24z'/%3E%0A%3Cpath fill='%23B9A486' d='M14 104h172v8H14z'/%3E%0A%3Cpath fill='%23A93A31' d='M44 62h112v26H44z'/%3E%0A%3Cpath fill='%23C94B36' d='M58 58h84v30H58z'/%3E%0A%3Cpath fill='%2376302B' d='M60 64h10v24H60zm18 0h10v24H78zm18 0h10v24H96zm18 0h10v24h-10zm18 0h10v24h-10z'/%3E%0A%3Cpath fill='%23F0C55B' d='M60 24h80l18 16H42z'/%3E%0A%3Cpath fill='%23A95A2D' d='M42 40h116l-16 7H58z'/%3E%0A%3Cpath fill='%23E5A53C' d='M34 42h132l18 14H16z'/%3E%0A%3Cpath fill='%238A3A2D' d='M30 56h140v6H30z'/%3E%0A%3C/svg%3E");
 }
 
 body.style-huaguo-mount [data-id=monkey-king-theme] + .style-settings-container .setting-item.style-settings-info-text[data-id=h-note-mode-huaguo] {
