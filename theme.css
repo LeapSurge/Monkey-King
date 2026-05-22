@@ -51,7 +51,7 @@ settings:
         type: class-select
         default: 'style-huaguo-mount'
         description: 先定场景：花果山偏灵动，凌霄宝殿偏肃整。
-        description.en: "Choose the realm: Flower-Fruit Mountain moves with wild grace; the Great Hall of Heaven stands in solemn order."
+        description.en: "Choose the realm: Flower-Fruit Mountain moves with wild grace; Heaven Hall stands in solemn order."
         options:
             -
                 label: "花果山 · Flower-Fruit Mt."
