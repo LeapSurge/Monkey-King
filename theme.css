@@ -2338,6 +2338,48 @@ a:hover {
   background-color: var(--res-tx-accent);
 }
 
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-red,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-red,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=red] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-orange,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-orange,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=orange] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-yellow,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-yellow,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=yellow] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-green,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-green,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=green] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-blue,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-blue,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=blue] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-purple,
+.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-purple,
+.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=purple] {
+  color: var(--text-normal);
+  background-color: var(--highlight-background);
+}
+
 .style-settings-heading[data-level="0"][data-id=monkey-king-theme] {
   padding-left: 4px;
 }

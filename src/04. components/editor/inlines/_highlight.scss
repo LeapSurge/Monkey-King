@@ -6,3 +6,14 @@
   color: var(--text-highlight);
   background-color: var(--res-tx-accent);
 }
+
+$highlight-colors: red, orange, yellow, green, blue, purple;
+
+@each $color in $highlight-colors {
+  #{$preview} .cm-formatting-highlight-#{$color},
+  #{$preview} .cm-highlight-#{$color},
+  #{$reading} mark[data-highlight="#{$color}"] {
+    color: var(--text-normal);
+    background-color: var(--highlight-background);
+  }
+}
