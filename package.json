@@ -1,6 +1,7 @@
 {
   "name": "monkey-king-obsidian-theme",
-  "version": "1.1.0",
+  "version": "1.2.0",
+
   "description": "A custom Obsidian theme built with Sass",
   "main": "theme.css",
   "scripts": {
