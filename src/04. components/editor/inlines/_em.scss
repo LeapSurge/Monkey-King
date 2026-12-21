@@ -11,8 +11,7 @@ body.font-stack-override-em {
   );
 }
 
-#{$preview} .cm-em,
-#{$reading} em {
+#{$editor} :is(.cm-em, em) {
   font-family: var(--mkk-font-stack-em);
   font-weight: var(--res-font-em-weight);
   font-style: normal;

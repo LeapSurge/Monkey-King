@@ -1,18 +1,26 @@
 @use "../../../01. abstracts/variables" as *;
 
-#{$preview} .cm-formatting-highlight,
-#{$preview} .cm-highlight,
-#{$reading} mark {
+#{$editor} :is(.cm-formatting-highlight, .cm-highlight, mark) {
+  --link-unresolved-opacity: 1;
   color: var(--text-highlight);
   background-color: var(--res-tx-accent);
+
+  :is(strong, em, del, code, a, .is-unresolved, .cm-underline) {
+    color: inherit;
+    background-color: transparent;
+  }
+
+  :is(a, .cm-underline) {
+    text-decoration-color: currentColor;
+  }
 }
 
-$highlight-colors: red, orange, yellow, green, blue, purple;
+$highlight-colors: "red", "orange", "yellow", "green", "blue", "purple";
 
 @each $color in $highlight-colors {
   #{$preview} .cm-formatting-highlight-#{$color},
   #{$preview} .cm-highlight-#{$color},
-  #{$reading} mark[data-highlight="#{$color}"] {
+  #{$editor} mark[data-highlight="#{$color}"] {
     color: var(--text-normal);
     background-color: var(--highlight-background);
   }

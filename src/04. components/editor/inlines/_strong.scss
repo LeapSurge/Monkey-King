@@ -11,9 +11,16 @@ body.font-stack-override-strong {
   );
 }
 
-#{$preview} .cm-strong,
-#{$reading} strong {
+#{$editor} :is(.HyperMD-header, h1, h2, h3, h4, h5, h6) {
+  --mkk-strong-weight: max(var(--res-font-headings-weight), var(--res-font-strong-weight));
+}
+
+#{$editor} th {
+  --mkk-strong-weight: max(var(--table-header-weight), var(--res-font-strong-weight));
+}
+
+#{$editor} :is(.cm-strong, strong) {
   font-family: var(--mkk-font-stack-strong);
-  font-weight: var(--res-font-strong-weight);
+  font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
   color: var(--res-tx-strong);
 }

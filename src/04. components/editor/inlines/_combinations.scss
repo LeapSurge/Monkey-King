@@ -1,0 +1,33 @@
+@use "../../../01. abstracts/variables" as *;
+
+#{$editor} {
+  // CodeMirror combines classes on one span, while rendered HTML nests them.
+  :is(.cm-strong:where(.cm-em), strong em, em strong) {
+    font-family: var(--mkk-font-stack-em);
+    font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
+    color: var(--res-tx-strong);
+  }
+
+  :is(strong, em) a,
+  :is(.cm-strong, .cm-em, .cm-inline-code) .cm-underline {
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  :is(.cm-inline-code, :not(pre) > code) {
+    font-family: var(--font-monospace);
+    color: var(--text-normal);
+  }
+
+  :is(strong code, .cm-inline-code.cm-strong) {
+    font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
+  }
+
+  :is(h1, h2, h3, h4, h5, h6) code {
+    font-size: inherit;
+  }
+
+  .cm-strikethrough {
+    text-decoration-line: line-through;
+  }
+}

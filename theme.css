@@ -1087,7 +1087,7 @@ body.style-great-hall {
   --preset-font-theme-zh: var(--stack-song);
   --preset-font-theme-weight: normal;
   --preset-font-headings-zh: var(--stack-fang);
-  --preset-font-headings-weight: normal;
+  --preset-font-headings-weight: 400;
   --preset-font-quote-west: var(--stack-hand);
   --preset-font-quote-zh: var(--stack-kai);
   --preset-font-quote-weight: normal;
@@ -2252,8 +2252,7 @@ body.font-stack-override-em {
   );
 }
 
-.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-em,
-.markdown-reading-view .markdown-preview-view.markdown-rendered em {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-em, em) {
   font-family: var(--mkk-font-stack-em);
   font-weight: var(--res-font-em-weight);
   font-style: normal;
@@ -2271,10 +2270,17 @@ body.font-stack-override-strong {
   );
 }
 
-.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-strong,
-.markdown-reading-view .markdown-preview-view.markdown-rendered strong {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.HyperMD-header, h1, h2, h3, h4, h5, h6) {
+  --mkk-strong-weight: max(var(--res-font-headings-weight), var(--res-font-strong-weight));
+}
+
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) th {
+  --mkk-strong-weight: max(var(--table-header-weight), var(--res-font-strong-weight));
+}
+
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-strong, strong) {
   font-family: var(--mkk-font-stack-strong);
-  font-weight: var(--res-font-strong-weight);
+  font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
   color: var(--res-tx-strong);
 }
 
@@ -2331,51 +2337,81 @@ a:hover {
   }
 }
 
-.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight,
-.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-strong:where(.cm-em), strong em, em strong) {
+  font-family: var(--mkk-font-stack-em);
+  font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
+  color: var(--res-tx-strong);
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(strong, em) a,
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-strong, .cm-em, .cm-inline-code) .cm-underline {
+  color: inherit;
+  font-weight: inherit;
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-inline-code, :not(pre) > code) {
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(strong code, .cm-inline-code.cm-strong) {
+  font-weight: var(--mkk-strong-weight, var(--res-font-strong-weight));
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(h1, h2, h3, h4, h5, h6) code {
+  font-size: inherit;
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) .cm-strikethrough {
+  text-decoration-line: line-through;
+}
+
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-formatting-highlight, .cm-highlight, mark) {
+  --link-unresolved-opacity: 1;
   color: var(--text-highlight);
   background-color: var(--res-tx-accent);
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-formatting-highlight, .cm-highlight, mark) :is(strong, em, del, code, a, .is-unresolved, .cm-underline) {
+  color: inherit;
+  background-color: transparent;
+}
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) :is(.cm-formatting-highlight, .cm-highlight, mark) :is(a, .cm-underline) {
+  text-decoration-color: currentColor;
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-red,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-red,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=red] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=red] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-orange,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-orange,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=orange] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=orange] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-yellow,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-yellow,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=yellow] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=yellow] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-green,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-green,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=green] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=green] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-blue,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-blue,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=blue] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=blue] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
 
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-formatting-highlight-purple,
 .markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview .cm-highlight-purple,
-.markdown-reading-view .markdown-preview-view.markdown-rendered mark[data-highlight=purple] {
+:is(.markdown-source-view.cm-s-obsidian.mod-cm6.is-live-preview, .markdown-reading-view .markdown-preview-view.markdown-rendered) mark[data-highlight=purple] {
   color: var(--text-normal);
   background-color: var(--highlight-background);
 }
