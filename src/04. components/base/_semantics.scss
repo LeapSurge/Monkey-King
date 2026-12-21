@@ -17,3 +17,23 @@ body.line-width-regular {
 body.line-width-bold {
   --mkk-line-width: 3px;
 }
+
+// Obsidian also uses --text-on-accent on error and success backgrounds.
+button.mod-cta:not(.mod-warning, .mod-destructive),
+.setting-item-control.mod-hotkey input:focus,
+.setting-hotkey.mod-active:not(.has-conflict),
+.setting-group-filter.is-active:not(.mod-error),
+.modal-sidebar-list-item.is-active,
+.tag-pane-tag.is-active,
+.tree-item-self.is-being-dragged,
+.flair.mod-pop,
+button.kanban-plugin__item-action-add,
+button.kanban-plugin__lane-action-add,
+.kanban-plugin__new-item-button:hover {
+  --text-on-accent: var(--res-on-ax);
+  --icon-color: var(--res-on-ax);
+}
+
+.checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--res-on-ax);
+}

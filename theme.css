@@ -1286,6 +1286,7 @@ body.theme-light.scheme-monkey {
   --preset-tx-strong: #03632b;
   --preset-tx-accent: hsl(357, 63%, 40%);
   --preset-ax0: hsl(357, 70%, 46%);
+  --preset-on-ax: white;
   --preset-ax0-rgb: 199, 35, 43;
   --preset-ax0-h: 357;
   --preset-ax0-s: 70%;
@@ -1315,6 +1316,7 @@ body.theme-light.scheme-kid {
   --preset-tx-strong: #9c0606;
   --preset-tx-accent: hsl(264, 92%, 23%);
   --preset-ax0: hsl(265, 53%, 32%);
+  --preset-on-ax: white;
   --preset-ax0-rgb: 74, 38, 125;
   --preset-ax0-h: 265;
   --preset-ax0-s: 53%;
@@ -1344,6 +1346,7 @@ body.theme-dark.scheme-lord {
   --preset-tx-strong: #e00623;
   --preset-tx-accent: hsl(192, 77%, 54%);
   --preset-ax0: hsl(192, 82%, 63%);
+  --preset-on-ax: black;
   --preset-ax0-rgb: 83, 207, 238;
   --preset-ax0-h: 192;
   --preset-ax0-s: 82%;
@@ -1373,7 +1376,8 @@ body.theme-dark.scheme-pagoda {
   --preset-tx-strong: #00ad4e;
   --preset-tx-accent: hsl(56, 61%, 56%);
   --preset-ax0: hsl(56, 84%, 63%);
-  --preset-ax0-rgb: 211, 202, 74;
+  --preset-on-ax: black;
+  --preset-ax0-rgb: 240, 229, 81;
   --preset-ax0-h: 56;
   --preset-ax0-s: 84%;
   --preset-ax0-l: 63%;
@@ -1405,6 +1409,7 @@ body.theme-light:not(.css-settings-manager) {
   --preset-tx-strong: #03632b;
   --preset-tx-accent: hsl(357, 63%, 40%);
   --preset-ax0: hsl(357, 70%, 46%);
+  --preset-on-ax: white;
   --preset-ax0-rgb: 199, 35, 43;
   --preset-ax0-h: 357;
   --preset-ax0-s: 70%;
@@ -1434,6 +1439,7 @@ body.theme-dark:not(.css-settings-manager) {
   --preset-tx-strong: #e00623;
   --preset-tx-accent: hsl(192, 77%, 54%);
   --preset-ax0: hsl(192, 82%, 63%);
+  --preset-on-ax: black;
   --preset-ax0-rgb: 83, 207, 238;
   --preset-ax0-h: 192;
   --preset-ax0-s: 82%;
@@ -1841,6 +1847,7 @@ body {
   --res-tx-strong: var(--preset-tx-strong);
   --res-tx-accent: var(--preset-tx-accent);
   --res-ax0: var(--preset-ax0);
+  --res-on-ax: var(--preset-on-ax);
   --res-ax0-rgb: var(--preset-ax0-rgb);
   --res-ax0-h: var(--preset-ax0-h);
   --res-ax0-s: var(--preset-ax0-s);
@@ -1990,6 +1997,25 @@ body.line-width-regular {
 
 body.line-width-bold {
   --mkk-line-width: 3px;
+}
+
+button.mod-cta:not(.mod-warning, .mod-destructive),
+.setting-item-control.mod-hotkey input:focus,
+.setting-hotkey.mod-active:not(.has-conflict),
+.setting-group-filter.is-active:not(.mod-error),
+.modal-sidebar-list-item.is-active,
+.tag-pane-tag.is-active,
+.tree-item-self.is-being-dragged,
+.flair.mod-pop,
+button.kanban-plugin__item-action-add,
+button.kanban-plugin__lane-action-add,
+.kanban-plugin__new-item-button:hover {
+  --text-on-accent: var(--res-on-ax);
+  --icon-color: var(--res-on-ax);
+}
+
+.checkbox-container.is-enabled {
+  --toggle-thumb-color: var(--res-on-ax);
 }
 
 /* 设置指针 */
@@ -2848,6 +2874,20 @@ body.style-great-hall [data-id=monkey-king-theme] + .style-settings-container .s
 .setting-item input {
   border: 1px solid var(--text-muted);
   border-radius: var(--radius-s);
+}
+
+.mod-settings:has([data-setting-id=appearance].is-active) .setting-item-control:has(> input[type=color]) > input[type=color],
+.mod-settings:has([data-setting-id=appearance].is-active) .setting-item-control:has(> input[type=color]) > .extra-setting-button {
+  display: none;
+}
+.mod-settings:has([data-setting-id=appearance].is-active) .setting-item-control:has(> input[type=color])::after {
+  content: "Accent set by Monkey King\aStyle Settings → Take the Stage";
+  white-space: pre-line;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-accent);
+}
+.mod-settings:has([data-setting-id=appearance].is-active) .setting-item-control:has(> input[type=color]):lang(zh)::after {
+  content: "主题色已由美猴王接管\aStyle Settings → ② 登台亮相";
 }
 
 body {

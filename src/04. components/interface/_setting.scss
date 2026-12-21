@@ -6,3 +6,22 @@
     border-radius: var(--radius-s);
   }
 }
+
+.mod-settings:has([data-setting-id="appearance"].is-active)
+  .setting-item-control:has(> input[type="color"]) {
+  > input[type="color"],
+  > .extra-setting-button {
+    display: none;
+  }
+
+  &::after {
+    content: "Accent set by Monkey King\A Style Settings → Take the Stage";
+    white-space: pre-line;
+    font-size: var(--font-ui-smaller);
+    color: var(--text-accent);
+  }
+
+  &:lang(zh)::after {
+    content: "主题色已由美猴王接管\A Style Settings → ② 登台亮相";
+  }
+}

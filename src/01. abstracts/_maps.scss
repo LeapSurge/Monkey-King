@@ -128,6 +128,7 @@ $color-schemes: (
 
     // Interactive
     ax0: hsl(357, 70%, 46%),
+    on-ax: white,
     ax0-rgb:(199, 35, 43),
     ax0-h: 357, ax0-s: 70%, ax0-l: 46%,
     // #endregion
@@ -153,6 +154,7 @@ $color-schemes: (
 
     // Interactive
     ax0: hsl(265, 53%, 32%),
+    on-ax: white,
     ax0-rgb: (74, 38, 125),
     ax0-h: 265, ax0-s: 53%, ax0-l: 32%,
     // #endregion
@@ -177,6 +179,7 @@ $color-schemes: (
 
     // Interactive
     ax0: hsl(192, 82%, 63%),
+    on-ax: black,
     ax0-rgb: (83, 207, 238),
     ax0-h: 192, ax0-s: 82%, ax0-l: 63%,
     
@@ -202,7 +205,8 @@ $color-schemes: (
 
     // Interactive
     ax0: hsl(56, 84%, 63%),
-    ax0-rgb: (211, 202, 74),
+    on-ax: black,
+    ax0-rgb: (240, 229, 81),
     ax0-h: 56, ax0-s: 84%, ax0-l: 63%,
     // #endregion
   ),
