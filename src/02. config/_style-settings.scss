@@ -901,19 +901,11 @@ settings:
         level: 2
         collapsed: true
     - 
-        id: cancel-nav-item-rotate
-        title: 取消导航项悬停动效
-        title.en: "Disable Navigation Hover Motion"
-        type: class-toggle
-        default: false
-        description: 关闭：导航项在悬停时会有旋转的动效。开启：取消悬停动效，回归默认静态样式。
-        description.en: "Off: navigation items rotate slightly on hover. On: remove the hover motion and return to a still, default style."
-    - 
         id: cancel-nav-item-color
         title: 取消导航项强调色
         title.en: "Disable Navigation Accent Color"
         type: class-toggle
         default: false
-        description: 关闭：导航项使用主题强调色。开启：回归阴影颜色。
-        description.en: "Off: navigation items use the theme accent color. On: return to the shadow color."
+        description: 开启后，当前项和悬停项都使用半透明底色，当前项保留粗体。
+        description.en: "Use a subtle tint for both current and hovered items. Keep the current item bold."
 */

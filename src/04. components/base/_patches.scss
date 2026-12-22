@@ -15,7 +15,5 @@ div.prompt {
 
 // Fix the graph menu with navigation style
 .tree-item.graph-control-section .tree-item-self:hover {
-  transform: none;
-  box-shadow: none;
   --nav-collapse-icon-color: var(--text-faint);
 }

@@ -15,7 +15,10 @@ body {
   --raised-shadow: none;
 
   // 菜单与模态框
-  --menu-shadow: none;
+  --menu-shadow: 2px 2px 0 var(--background-modifier-border);
+  --menu-border-width: var(--mkk-line-width);
+  --menu-radius: var(--radius-m);
+  --menu-border-color: var(--background-modifier-border);
   --modal-shadow: none;
   --prompt-shadow: none;
 }
@@ -37,7 +40,6 @@ body {
 
 // 3. 组件强制重置
 .modal,
-.menu,
 .vertical-tab-content-container,
 .popover,
 .tooltip,

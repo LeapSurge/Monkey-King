@@ -1,6 +1,14 @@
-.mod-sidedock .workspace-tab-header.is-active {
-  --icon-color-focused: var(--res-bg4);
-  --tab-text-color-focused-active-current: var(--res-bg4);
+body:is(.theme-light.scheme-kid, .theme-dark.scheme-pagoda)
+  .workspace-tabs.mod-top > .workspace-tab-header-container {
+  --tab-text-color-focused: var(--res-tx1);
+}
+
+.mod-sidedock .workspace-tab-header:is(.is-active, :hover) {
   --background-modifier-hover: var(--res-tx-accent);
-  --tab-text-color-focused-active: var(--res-bg4);
+  --tab-inner-background-hover: var(--res-tx-accent);
+  --tab-outline-width: 0px;
+  --icon-color-hover: var(--mkk-nav-on-accent);
+  --icon-color-focused: var(--mkk-nav-on-accent);
+  --tab-text-color-focused-active-current: var(--mkk-nav-on-accent);
+  --tab-text-color-focused-active: var(--mkk-nav-on-accent);
 }
