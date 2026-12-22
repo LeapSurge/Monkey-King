@@ -906,6 +906,6 @@ settings:
         title.en: "Disable Navigation Accent Color"
         type: class-toggle
         default: false
-        description: 开启后，当前项和悬停项都使用半透明底色，当前项保留粗体。
-        description.en: "Use a subtle tint for both current and hovered items. Keep the current item bold."
+        description: 开启后，当前项、悬停项和折叠按钮都用半透明底色。当前项保留粗体，多选项保留对勾。
+        description.en: "Use a subtle tint for current items, hovered rows and disclosure buttons. Keep bold text for the current item and check marks for selections."
 */

@@ -6,51 +6,209 @@ body.theme-light.scheme-kid {
   --mkk-nav-on-accent: color-mix(in srgb, var(--res-bg4) 70%, var(--res-bg0));
 }
 
-body:not(.cancel-nav-item-color) {
-  --nav-item-background-hover: var(--res-bg0);
-  --nav-item-background-active: var(--res-tx-accent);
-  --nav-item-background-selected: var(--res-tx-accent);
+// Only navigation panels. Graph controls, metadata and embedded results share the native variables.
+.workspace-leaf-content:is(
+  [data-type="file-explorer"],
+  [data-type="bookmarks"],
+  [data-type="search"],
+  [data-type="backlink"],
+  [data-type="outgoing-link"],
+  [data-type="outline"],
+  [data-type="tag"],
+  [data-type="all-properties"]
+) {
   --nav-item-color-hover: var(--nav-item-color);
-  --nav-item-color-active: var(--mkk-nav-on-accent);
-  --nav-item-color-selected: var(--mkk-nav-on-accent);
+  --nav-collapse-icon-color: var(--text-muted);
+  --nav-heading-color-collapsed: var(--text-muted);
   --nav-heading-color-hover: var(--nav-heading-color);
   --nav-heading-color-collapsed-hover: var(--nav-heading-color-collapsed);
 
-  .tree-item-self {
-    &:is(.is-active, .is-selected, .is-being-renamed) {
-      --icon-color: currentColor;
-      --nav-collapse-icon-color: currentColor;
+  :is(.tree-item-inner-subtext, .nav-file-tag, .tree-item-flair) {
+    color: var(--text-muted);
+  }
 
-      .tree-item-inner-subtext,
-      .nav-file-tag,
-      .tree-item-flair {
-        color: inherit;
+  body:not(.cancel-nav-item-color) & {
+    --mkk-nav-action: var(--interactive-accent);
+    --mkk-nav-action-text: var(--res-on-ax);
+  }
+
+  body:not(.cancel-nav-item-color) .mod-sidedock & {
+    --nav-item-background-hover: var(--res-bg0);
+
+    // A toggle stays on while hovered. An open menu marks its source separately.
+    :is(.nav-action-button, .search-row .clickable-icon):not([aria-disabled="true"]) {
+      --background-modifier-hover: var(--res-bg0);
+
+      &.is-active {
+        background-color: var(--res-bg4);
+        color: var(--res-tx1);
       }
 
-      .nav-file-tag {
-        outline: 1px solid currentColor;
+      &.has-active-menu {
+        outline: var(--mkk-line-width) solid var(--interactive-accent);
+        outline-offset: calc(-1 * var(--mkk-line-width));
       }
-    }
-
-    &.is-being-renamed {
-      color: var(--mkk-nav-on-accent);
-      background-color: var(--res-tx-accent);
-      caret-color: currentColor;
-      --text-selection: hsla(calc(var(--res-ax0-h) + 180), 100%, 50%, 0.2);
     }
   }
-}
 
-.tree-item-self.is-active {
-  --nav-item-weight-active: bold;
-}
+  // Expanded search titles read the active foreground without its background.
+  // Keep the pair on the current row, even when it is also selected.
+  .tree-item-self.is-active {
+    --nav-item-weight-active: bold;
+    --nav-item-background-selected: var(--nav-item-background-active);
+    --nav-item-color-selected: var(--nav-item-color-active);
 
-// Adjust the font weight of folder titles
-.tree-item-self:is(.nav-folder-title, .mod-collapsible) {
-  font-weight: bold;
-  --nav-item-weight-hover: bold;
-}
-// Adjust the nav buttons container to align left
-.nav-buttons-container {
-  justify-content: left;
+    body:not(.cancel-nav-item-color) & {
+      --nav-item-background-active: var(--res-tx-accent);
+      --nav-item-color-active: var(--mkk-nav-on-accent);
+      --mkk-nav-action: var(--mkk-nav-on-accent);
+      --mkk-nav-action-text: var(--res-tx-accent);
+    }
+  }
+
+  // Native tag and bookmark drag styles otherwise replace the current row's colors.
+  .tag-pane-tag.is-active,
+  .bookmark.is-being-dragged.is-active {
+    background-color: var(--nav-item-background-active);
+    color: var(--nav-item-color-active);
+  }
+
+  .tag-pane-tag.is-active .tag-pane-tag-count {
+    background-color: transparent;
+  }
+
+  .tree-item-self:is(.is-active, .is-being-dragged) {
+    --icon-color: currentColor;
+    --nav-collapse-icon-color: currentColor;
+
+    :is(.tree-item-inner-subtext, .nav-file-tag, .tree-item-flair) {
+      color: inherit;
+    }
+  }
+
+  .tree-item-self.is-active .nav-file-tag {
+    outline: 1px solid currentColor;
+  }
+
+  // Selection adds a check mark. The row keeps its normal hover and active states.
+  .tree-item-self.is-selected:not(.is-active) {
+    --nav-item-background-selected: transparent;
+
+    body:not(.is-grabbing) &:is(:hover, .mobile-tap) {
+      --nav-item-background-selected: var(--nav-item-background-hover);
+    }
+
+    body:not(.cancel-nav-item-color) &:is(.bookmark, :not(.is-being-dragged))::after {
+      color: var(--res-tx-accent);
+    }
+  }
+
+  .tree-item-self.is-selected:not(.is-being-renamed)::after {
+    content: "";
+    flex: none;
+    align-self: center;
+    width: 6px;
+    height: 11px;
+    margin-inline-start: auto;
+    margin-inline-end: 3px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .tree-item-self.is-selected:has(.nav-file-tag, .tree-item-flair-outer)::after {
+    margin-inline-start: var(--size-4-3);
+  }
+
+  // Keep Obsidian's separate focus rings for result groups, matches and tree rows.
+  :is(.has-focus, .has-active-menu, .is-being-renamed) {
+    --background-modifier-border-focus: var(--interactive-accent);
+  }
+
+  body & .tree-item-self.is-being-renamed {
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+    caret-color: var(--interactive-accent);
+    cursor: text;
+  }
+
+  // Bookmark sources stay in the list. Only the destination needs a drag cue.
+  .bookmark.is-being-dragged:not(.is-active) {
+    color: var(--nav-item-color);
+    background-color: transparent;
+  }
+
+  .bookmark.is-being-dragged .tree-item-icon {
+    color: inherit;
+  }
+
+  &[data-type="bookmarks"] .drop-indicator {
+    border-width: var(--mkk-line-width) 0 0;
+    border-color: var(--mkk-nav-action, var(--text-muted));
+  }
+
+  // Folders mark the parent, bookmark groups mark the title before the children.
+  .nav-folder.is-being-dragged-over > .nav-folder-children,
+  .bookmark.is-being-dragged-over + .tree-item-children {
+    border-inline-start-color: var(--mkk-nav-action, var(--text-muted));
+  }
+
+  .nav-folder.is-being-dragged-over,
+  .tree-item-self.is-being-dragged-over:not(.is-active, .is-being-dragged, .is-being-renamed) {
+    background-color: transparent;
+  }
+
+  .nav-folder.is-being-dragged-over > .nav-folder-title,
+  .tree-item-self.is-being-dragged-over {
+    outline: var(--mkk-line-width) solid var(--mkk-nav-action, currentColor);
+    outline-offset: calc(-1 * var(--mkk-line-width));
+    color: var(--nav-item-color);
+
+    &.is-active {
+      color: var(--nav-item-color-active);
+    }
+  }
+
+  // A folder or bookmark group folds anywhere on the row.
+  .tree-item-self:is(.nav-folder-title, .bookmark.mod-collapsible) {
+    font-weight: bold;
+    --nav-item-weight-hover: bold;
+  }
+
+  :is(.backlink-pane, .outgoing-link-pane) > .tree-item-self.is-clickable {
+    cursor: default;
+  }
+
+  .nav-buttons-container {
+    justify-content: flex-start;
+  }
+
+  // Only show a separate target when the arrow and label do different things.
+  @media (hover: hover) {
+    body:not(.is-grabbing) & {
+      .tree-item-self:not(.nav-folder-title, .bookmark):hover > .collapse-icon {
+        --nav-collapse-icon-color: var(--mkk-nav-action, currentColor);
+        opacity: 1;
+        border-radius: var(--radius-s);
+
+        &:hover {
+          background-color: var(--mkk-nav-action, var(--background-modifier-hover));
+          --nav-collapse-icon-color: var(--mkk-nav-action-text, currentColor);
+        }
+      }
+
+      .search-result-file-match :is(
+        .search-result-hover-button,
+        .search-result-file-match-replace-button,
+        .search-result-file-match-destination-file
+      ):hover {
+        color: var(--mkk-nav-action-text, var(--text-normal));
+        background-color: var(--mkk-nav-action, var(--background-modifier-hover));
+
+        .search-result-file-match-destination-file-icon {
+          color: inherit;
+        }
+      }
+    }
+  }
 }
